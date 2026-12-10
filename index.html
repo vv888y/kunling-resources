@@ -125,10 +125,15 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
 .modal-body{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
 .modal-body img{max-width:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.4)}
 
-.usage-tip{margin:0 16px 10px;padding:9px 12px;border-radius:9px;background:#FFF8E6;border:1px solid #F5D98B;
-  font-size:11.5px;color:#8A6A16;line-height:1.6}
-.usage-tip b{color:#7A5410}
-.usage-tip span b{color:#B4800C}
+.usage-tip{margin:0 16px 10px;padding:10px 12px 11px;border-radius:10px;background:#FFF8E6;border:1px solid #F5D98B;
+  font-size:11.5px;color:#7A5E14;line-height:1.65}
+.usage-tip .tip-title{font-size:12px;font-weight:700;color:#8A6A16;margin-bottom:4px}
+.usage-tip .tip-row{display:flex;align-items:flex-start;gap:4px;margin-top:2px}
+.tip-no{color:#B4800C;flex-shrink:0;font-weight:600}
+.usage-tip b{color:#A8760C;font-weight:600}
+.tip-dl{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  background:var(--brand2);color:#fff;border-radius:5px;font-style:normal;font-size:11px;
+  vertical-align:-3px;margin:0 1px}
 .empty{text-align:center;color:var(--text3);padding:50px 20px;font-size:13px}
 .footer{text-align:center;color:#A8B0B8;font-size:11px;padding:22px 16px 6px;line-height:1.7}
 </style>
@@ -160,14 +165,15 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
 
 <div class="stats" id="stats"></div>
 <div class="usage-tip">
-  <b>使用说明</b>
-  <span>海报：<b>长按图片</b>即可保存到手机；脚本：点开卡片<b>直接阅读/复制文字</b>，点 ⬇ 在新标签打开原文件后可长按或另存为。</span>
+  <div class="tip-title">✨ 使用说明</div>
+  <div class="tip-row"><span class="tip-no">①</span><span>海报：<b>长按图片</b>即可保存到手机</span></div>
+  <div class="tip-row"><span class="tip-no">②</span><span>脚本：点开卡片<b>直接阅读/复制文字</b>，点 <em class="tip-dl">⬇</em> 在新标签页打开原文件后可长按或另存为</span></div>
 </div>
 <div class="list" id="list"></div>
 <div class="footer">华为坤灵分销运营 · 内部赋能资料<br>点击脚本展开全文，点击海报查看大图</div>
 
 <div class="modal" id="modal">
-  <div class="modal-bar"><span class="modal-name" id="modalName"></span><a class="modal-dl" id="modalDl" href="#" target="_blank" rel="noopener">⬇ 打开/保存图片</a><button class="modal-close" id="modalClose">×</button></div>
+  <div class="modal-bar"><span class="modal-name" id="modalName"></span><a class="modal-dl" id="modalDl" href="#" target="_blank" rel="noopener">⬇ 长按保存图片</a><button class="modal-close" id="modalClose">×</button></div>
   <div class="modal-body"><img id="modalImg" alt=""></div>
 </div>
 
@@ -261,7 +267,7 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
     }
     var thumb=x.thumb||x.img;
     return '<div class="poster" data-id="'+x.id+'"><img src="'+thumb+'" alt="'+esc(x.title)+'">'+
-      '<div class="pbody"><div class="ptitle">'+hl(x.title)+'</div><div class="pmeta"><span>'+esc(x.category)+' · '+(x.group==='poster2026'?'2026':'2025')+'</span><a class="dl-mini" href="'+x.img+'" target="_blank" rel="noopener" title="打开/保存图片">⬇</a></div></div></div>';
+      '<div class="pbody"><div class="ptitle">'+hl(x.title)+'</div><div class="pmeta"><span>'+esc(x.category)+' · '+(x.group==='poster2026'?'2026':'2025')+'</span><a class="dl-mini" href="'+x.img+'" target="_blank" rel="noopener" title="长按保存图片">⬇</a></div></div></div>';
   }
 
   function render(){
