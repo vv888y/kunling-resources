@@ -106,7 +106,7 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
 .poster{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer}
-.poster .pbody{padding:11px 11px 12px}
+.poster .pbody{padding:12px 11px 13px}
 .poster .pthumb{height:8px;border-radius:4px;background:var(--pc,var(--brand2));margin-bottom:9px;opacity:.85}
 .poster .ptitle{font-size:12.5px;font-weight:600;line-height:1.4;color:#222;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
 .poster .pmeta{font-size:10.5px;color:var(--text3);margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:4px}
@@ -265,9 +265,9 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
         '<div class="detail"><a class="dl-btn" href="'+href+'" target="_blank" rel="noopener">⬇ 打开/保存原文件（'+(x.ext||'pdf').toUpperCase()+'）</a>'+safe+
         '<div class="detail-note">文件名：'+esc(x.filename)+'｜点击在新标签打开，再长按或另存为</div></div></div>';
     }
-    var thumb=x.thumb||x.img;
-    return '<div class="poster" data-id="'+x.id+'"><img src="'+thumb+'" alt="'+esc(x.title)+'">'+
-      '<div class="pbody"><div class="ptitle">'+hl(x.title)+'</div><div class="pmeta"><span>'+esc(x.category)+' · '+(x.group==='poster2026'?'2026':'2025')+'</span><a class="dl-mini" href="'+x.img+'" target="_blank" rel="noopener" title="长按保存图片">⬇</a></div></div></div>';
+    var pc=CAT_COLOR[x.category]||'#2E75B6';
+    return '<div class="poster" data-id="'+x.id+'" style="--pc:'+pc+'">'+
+      '<div class="pbody"><div class="pthumb"></div><div class="ptitle">'+hl(x.title)+'</div><div class="pmeta"><span>'+esc(x.category)+' · '+(x.group==='poster2026'?'2026':'2025')+'</span><a class="dl-mini" href="'+x.img+'" target="_blank" rel="noopener" title="长按保存图片">⬇</a></div></div></div>';
   }
 
   function render(){
