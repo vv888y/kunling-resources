@@ -131,9 +131,9 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
 .usage-tip .tip-row{display:flex;align-items:flex-start;gap:4px;margin-top:2px}
 .tip-no{color:#B4800C;flex-shrink:0;font-weight:600}
 .usage-tip b{color:#A8760C;font-weight:600}
-.tip-dl{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
-  background:var(--brand2);color:#fff;border-radius:4px;font-style:normal;font-size:10px;
-  line-height:1;vertical-align:middle;margin:0 2px;position:relative;top:-1px}
+.tip-dl{display:inline-block;width:15px;height:15px;background:var(--brand2);border-radius:4px;
+  vertical-align:-3px;margin:0 2px;line-height:0}
+.tip-dl svg{display:block;width:13px;height:13px;margin:1px auto 0}
 .empty{text-align:center;color:var(--text3);padding:50px 20px;font-size:13px}
 .footer{text-align:center;color:#A8B0B8;font-size:11px;padding:22px 16px 6px;line-height:1.7}
 </style>
@@ -167,7 +167,7 @@ mark{background:#FFF0A8;color:#7A4F00;border-radius:3px;padding:0 2px}
 <div class="usage-tip">
   <div class="tip-title">✨ 使用说明</div>
   <div class="tip-row"><span class="tip-no">①</span><span>海报：<b>长按图片</b>即可保存到手机</span></div>
-  <div class="tip-row"><span class="tip-no">②</span><span>脚本：点开卡片<b>直接阅读/复制文字</b>，点 <em class="tip-dl">⬇</em> 在新标签页打开原文件后可长按或另存为</span></div>
+  <div class="tip-row"><span class="tip-no">②</span><span>脚本：点开卡片<b>直接阅读/复制文字</b>，点 <em class="tip-dl"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6M6 7.5 3.5 5M6 7.5 8.5 5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10h7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></em> 在新标签页打开原文件后可长按或另存为</span></div>
 </div>
 <div class="list" id="list"></div>
 <div class="footer">华为坤灵分销运营 · 内部赋能资料<br>点击脚本展开全文，点击海报查看大图</div>
